@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة خبراء جمعية المهندسين القطرية - نسخة تجريبية</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        qatar: {
+                            maroon: '#8A1538',   // العنابي القطري الرسمي
+                            maroonHover: '#6D102C',
+                            navy: '#0C1E36',     // الكحلي الفاخر
+                            navyLight: '#172E4D',
+                            gold: '#D4AF37',     // الذهبي الخفيف للتفاصيل
+                            lightBg: '#F8FAFC'
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        .page-transition {
+            transition: all 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-qatar-lightBg text-slate-800 min-h-screen flex flex-col">
+
+    <!-- شريط الإشعارات العلوي -->
+    <div class="bg-qatar-maroon text-white text-xs py-2 px-4 flex justify-between items-center z-50 relative">
+        <div class="flex items-center space-x-3 space-x-reverse overflow-hidden">
+            <span class="bg-white/20 text-white font-semibold px-2 py-0.5 rounded text-[10px] uppercase tracking-wider">تحديث</span>
+            <p id="notification-text" class="truncate">إعلان: تم إطلاق تحديث كود البناء القطري الجديد في المكتبة الهندسية.</p>
+        </div>
+        <div class="flex items-center space-x-4 space-x-reverse">
+            <span class="hidden md:inline"><i class="fa-regular fa-clock ml-1"></i> أوقات العمل: 8:00 ص - 3:00 م</span>
+            <button onclick="changeNotification()" class="hover:text-qatar-gold transition-colors text-sm"><i class="fa-solid fa-chevron-left"></i></button>
+        </div>
+    </div>
+
+    <!-- الهيدر والناف بار الثابت -->
+    <header class="sticky top-0 z-40 bg-white shadow-md border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- الشعار والهوية -->
+                <div class="flex items-center space-x-3 space-x-reverse cursor-pointer" onclick="navigateTo('home')">
+                    <div class="w-12 h-12 bg-qatar-navy rounded-lg flex items-center justify-center text-white font-bold text-xl border-b-4 border-qatar-maroon shadow-inner">
+                        QSE
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-bold text-qatar-navy leading-tight">جمعية المهندسين القطرية</h1>
+                        <p class="text-xs text-qatar-maroon font-semibold">Qatar Society of Engineers</p>
+                    </div>
+                </div>
+
+                <!-- روابط التنقل -->
+                <nav class="hidden lg:flex space-x-1 space-x-reverse text-sm font-semibold text-slate-700">
+                    <button onclick="navigateTo('home')" class="nav-link px-3 py-2 rounded-md hover:text-qatar-maroon transition-colors" id="nav-home">الرئيسية</button>
+                    
+                    <!-- Dropdown الخبراء -->
+                    <div class="relative group">
+                        <button class="nav-link px-3 py-2 rounded-md hover:text-qatar-maroon transition-colors flex items-center" id="nav-experts-parent">
+                            الخبراء <i class="fa-solid fa-chevron-down mr-1 text-[10px]"></i>
+                        </button>
+                        <div class="absolute right-0 mt-1 w-48 bg-white rounded-md shadow-lg py-1 border border-slate-100 hidden group-hover:block z-50">
+                            <button onclick="navigateTo('experts')" class="block w-full text-right px-4 py-2 text-sm hover:bg-slate-50 hover:text-qatar-maroon">استعراض الخبراء</button>
+                            <button onclick="navigateTo('experts', 'civil')" class="block w-full text-right px-4 py-2 text-sm hover:bg-slate-50 hover:text-qatar-maroon">تخصص الهندسة المدنية</button>
+                            <button onclick="navigateTo('experts', 'tech')" class="block w-full text-right px-4 py-2 text-sm hover:bg-slate-50 hover:text-qatar-maroon">تخصص التحول الرقمي</button>
+                        </div>
+                    </div>
+
+                    <button onclick="navigateTo('consultations')" class="nav-link px-3 py-2 rounded-md hover:text-qatar-maroon transition-colors" id="nav-consultations">الاستشارات</button>
+                    <button onclick="navigateTo('committees')" class="nav-link px-3 py-2 rounded-md hover:text-qatar-maroon transition-colors" id="nav-committees">اللجان الفنية</button>
+                    <button onclick="navigateTo('library')" class="nav-link px-3 py-2 rounded-md hover:text-qatar-maroon transition-colors" id="nav-library">المكتبة الهندسية</button>
+                    <button onclick="navigateTo('events')" class="nav-link px-3 py-2 rounded-md hover:text-qatar-maroon transition-colors" id="nav-events">الفعاليات</button>
+                    <button onclick="navigateTo('about')" class="nav-link px-3 py-2 rounded-md hover:text-qatar-maroon transition-colors" id="nav-about">عن المنصة</button>
+                </nav>
+
+                <!-- أزرار الإجراءات -->
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <button onclick="openRequestConsultationModal()" class="hidden md:inline-flex bg-qatar-navy text-white text-xs px-4 py-2.5 rounded font-bold hover:bg-qatar-navyLight transition-colors">
+                        <i class="fa-solid fa-circle-question ml-1.5 mt-0.5"></i> طلب استشارة
+                    </button>
+                    <button onclick="navigateTo('login')" class="bg-qatar-maroon text-white text-xs px-4 py-2.5 rounded font-bold hover:bg-qatar-maroonHover transition-colors" id="btn-login-header">
+                        <i class="fa-solid fa-user-lock ml-1.5 mt-0.5"></i> تسجيل الدخول
+                    </button>
+                    <!-- قائمة الموبايل -->
+                    <button onclick="toggleMobileMenu()" class="lg:hidden text-slate-700 hover:text-qatar-navy text-2xl focus:outline-none">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- قائمة الموبايل المنسدلة -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 py-3 px-4 space-y-2">
+            <button onclick="navigateTo('home'); toggleMobileMenu()" class="block w-full text-right py-2 text-slate-700 hover:text-qatar-maroon font-semibold">الرئيسية</button>
+            <button onclick="navigateTo('experts'); toggleMobileMenu()" class="block w-full text-right py-2 text-slate-700 hover:text-qatar-maroon font-semibold">الخبراء</button>
+            <button onclick="navigateTo('consultations'); toggleMobileMenu()" class="block w-full text-right py-2 text-slate-700 hover:text-qatar-maroon font-semibold">الاستشارات</button>
+            <button onclick="navigateTo('committees'); toggleMobileMenu()" class="block w-full text-right py-2 text-slate-700 hover:text-qatar-maroon font-semibold">اللجان الفنية</button>
+            <button onclick="navigateTo('library'); toggleMobileMenu()" class="block w-full text-right py-2 text-slate-700 hover:text-qatar-maroon font-semibold">المكتبة الهندسية</button>
+            <button onclick="navigateTo('events'); toggleMobileMenu()" class="block w-full text-right py-2 text-slate-700 hover:text-qatar-maroon font-semibold">الفعاليات</button>
+            <button onclick="navigateTo('about'); toggleMobileMenu()" class="block w-full text-right py-2 text-slate-700 hover:text-qatar-maroon font-semibold">عن المنصة</button>
+            <button onclick="openRequestConsultationModal(); toggleMobileMenu()" class="block w-full text-center bg-qatar-navy text-white py-2 rounded text-sm font-bold">طلب استشارة</button>
+        </div>
+    </header>
+
+    <!-- محتوى الصفحات الديناميكي -->
+    <main class="flex-grow">
+        
+        <!-- ================= صفحة الرئيسية ================= -->
+        <section id="page-home" class="page-content page-transition">
+            <!-- Hero Section -->
+            <div class="relative bg-qatar-navy text-white py-20 lg:py-32 overflow-hidden">
+                <div class="absolute inset-0 bg-cover bg-center opacity-15" style="background-image: url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&q=80&w=1920');"></div>
+                <div class="absolute inset-0 bg-gradient-to-l from-qatar-navy via-qatar-navy/90 to-transparent"></div>
+                <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="max-w-2xl">
+                        <div class="inline-flex items-center space-x-2 space-x-reverse bg-qatar-maroon/30 text-qatar-gold border border-qatar-maroon/50 px-3 py-1 rounded-full text-xs font-semibold mb-6">
+                            <span>نسخة تجريبية تفاعلية</span>
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        </div>
+                        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight mb-6">
+                            منصة خبراء جمعية المهندسين القطرية
+                        </h2>
+                        <p class="text-base sm:text-lg text-slate-300 mb-8 leading-relaxed">
+                            مبادرة وطنية رقمية رائدة تهدف لربط الكفاءات والخبرات الهندسية القطرية المعتمدة بالجهات والمؤسسات الحكومية والخاصة لدعم المشاريع التنموية الكبرى، تقديم الاستشارات، وتطوير رأس المال البشري.
+                        </p>
+                        <div class="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-4 sm:space-x-reverse">
+                            <button onclick="navigateTo('experts')" class="bg-qatar-maroon hover:bg-qatar-maroonHover text-white px-6 py-3.5 rounded font-bold transition-all text-center shadow-lg shadow-qatar-maroon/25">
+                                استعرض الخبراء المعتمدين
+                            </button>
+                            <button onclick="openRequestConsultationModal()" class="bg-white/10 hover:bg-white/20 text-white border border-white/30 px-6 py-3.5 rounded font-bold transition-all text-center">
+                                طلب استشارة هندسية فنية
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شريط الإحصائيات الفعلي -->
+            <div class="bg-white border-y border-slate-100 py-8 shadow-sm">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+                        <div class="p-4">
+                            <span class="block text-3xl sm:text-4xl font-extrabold text-qatar-navy" id="stat-experts">420</span>
+                            <span class="text-xs sm:text-sm text-slate-500 font-semibold mt-1 block">خبير هندسي مسجل</span>
+                        </div>
+                        <div class="p-4 border-r border-slate-100">
+                            <span class="block text-3xl sm:text-4xl font-extrabold text-qatar-maroon">28</span>
+                            <span class="text-xs sm:text-sm text-slate-500 font-semibold mt-1 block">تخصص هندسي دقيق</span>
+                        </div>
+                        <div class="p-4 border-r border-slate-100">
+                            <span class="block text-3xl sm:text-4xl font-extrabold text-qatar-navy" id="stat-consultations">135</span>
+                            <span class="text-xs sm:text-sm text-slate-500 font-semibold mt-1 block">استشارة فنية منجزة</span>
+                        </div>
+                        <div class="p-4 border-r border-slate-100">
+                            <span class="block text-3xl sm:text-4xl font-extrabold text-qatar-maroon">18</span>
+                            <span class="text-xs sm:text-sm text-slate-500 font-semibold mt-1 block">لجنة هندسية متخصصة</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قسم الخدمات المميزة -->
+            <div class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-qatar-navy">خدمات المنصة الرقمية</h3>
+                    <div class="w-16 h-1 bg-qatar-maroon mx-auto mt-3 rounded"></div>
+                    <p class="text-sm text-slate-500 mt-3">نقدم منظومة رقمية متكاملة لخدمة القطاع الهندسي في دولة قطر.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- كارت 1 -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 bg-qatar-navy/5 rounded-lg flex items-center justify-center text-qatar-navy text-xl mb-4">
+                            🏗️
+                        </div>
+                        <h4 class="font-bold text-lg mb-2">الاستشارات الهندسية</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed">تقديم دراسات الجدوى الفنية وتقييم المشاريع وإدارة الأزمات الهندسية من خلال لجان متخصصة.</p>
+                    </div>
+                    <!-- كارت 2 -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 bg-qatar-maroon/5 rounded-lg flex items-center justify-center text-qatar-maroon text-xl mb-4">
+                            👨‍💼
+                        </div>
+                        <h4 class="font-bold text-lg mb-2">إدارة الخبراء</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed">تنظيم وتصنيف ملفات الخبراء وسيرهم الذاتية لسهولة التنسيق والوصول السريع لخبراء معتمدين.</p>
+                    </div>
+                    <!-- كارت 3 -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 bg-qatar-navy/5 rounded-lg flex items-center justify-center text-qatar-navy text-xl mb-4">
+                            📚
+                        </div>
+                        <h4 class="font-bold text-lg mb-2">المكتبة الفنية</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed">مستودع متكامل يحوي الأكواد الإرشادية القطرية، الأبحاث المنشورة، وأوراق العمل للفعاليات المختلفة.</p>
+                    </div>
+                    <!-- كارت 4 -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 bg-emerald-50 rounded-lg flex items-center justify-center text-emerald-600 text-xl mb-4">
+                            🤖
+                        </div>
+                        <h4 class="font-bold text-lg mb-2">مطابقة الخبراء بالذكاء الاصطناعي</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed">نظام ذكي يقوم بتحليل الاستشارة هندسياً واقتراح الخبير الأنسب تلقائياً بناءً على تاريخ خبرته وسيرته.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قسم الخبراء المميزين -->
+            <div class="bg-slate-50 py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex justify-between items-end mb-10">
+                        <div>
+                            <h3 class="text-2xl sm:text-3xl font-extrabold text-qatar-navy">خبراء بارزون بالمنصة</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-2">نخبة من الكفاءات الهندسية الوطنية الحاصلين على الاعتمادات الأعلى في قطر.</p>
+                        </div>
+                        <button onclick="navigateTo('experts')" class="text-qatar-maroon font-bold text-sm hover:underline">عرض جميع الخبراء <i class="fa-solid fa-arrow-left mr-1"></i></button>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="featured-experts-grid">
+                        <!-- سيتم توليده ديناميكياً بواسطة JS لتجنب تكرار الكود مع بقاء التصميم حقيقياً ومتناسقاً -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- قسم مسار طلب الاستشارة (Timeline) -->
+            <div class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-qatar-navy">دورة تقديم الاستشارة الهندسية</h3>
+                    <div class="w-16 h-1 bg-qatar-maroon mx-auto mt-3 rounded"></div>
+                    <p class="text-sm text-slate-500 mt-3">خطوات مدروسة تضمن كفاءة الحلول الفنية والسرية التامة للبيانات</p>
+                </div>
+
+                <div class="relative">
+                    <div class="absolute left-1/2 transform -translate-x-1/2 w-0.5 h-full bg-slate-200 hidden lg:block"></div>
+                    <div class="space-y-12 lg:space-y-0 lg:grid lg:grid-cols-5 lg:gap-4 relative">
+                        <!-- خطوة 1 -->
+                        <div class="bg-white p-6 rounded-lg border border-slate-100 text-center relative z-10 hover:shadow-md transition-shadow">
+                            <div class="w-10 h-10 bg-qatar-navy text-white rounded-full flex items-center justify-center mx-auto mb-3 font-bold">1</div>
+                            <h4 class="font-bold text-sm text-qatar-navy mb-1">إنشاء الطلب</h4>
+                            <p class="text-[11px] text-slate-500">تقديم نموذج الاستشارة إلكترونياً مع رفع كافة المرفقات والمخططات الهندسية.</p>
+                        </div>
+                        <!-- خطوة 2 -->
+                        <div class="bg-white p-6 rounded-lg border border-slate-100 text-center relative z-10 hover:shadow-md transition-shadow">
+                            <div class="w-10 h-10 bg-qatar-maroon text-white rounded-full flex items-center justify-center mx-auto mb-3 font-bold">2</div>
+                            <h4 class="font-bold text-sm text-qatar-navy mb-1">تحليل الطلب</h4>
+                            <p class="text-[11px] text-slate-500">مراجعة المحتوى والفرز الأولي من قبل الأمانة الفنية لجمعية المهندسين.</p>
+                        </div>
+                        <!-- خطوة 3 -->
+                        <div class="bg-white p-6 rounded-lg border border-slate-100 text-center relative z-10 hover:shadow-md transition-shadow">
+                            <div class="w-10 h-10 bg-qatar-navy text-white rounded-full flex items-center justify-center mx-auto mb-3 font-bold">3</div>
+                            <h4 class="font-bold text-sm text-qatar-navy mb-1">ترشيح الخبراء</h4>
+                            <p class="text-[11px] text-slate-500">استخدام الذكاء الاصطناعي لترشيح أفضل الخبراء حسب تفاصيل التخصص الدقيق.</p>
+                        </div>
+                        <!-- خطوة 4 -->
+                        <div class="bg-white p-6 rounded-lg border border-slate-100 text-center relative z-10 hover:shadow-md transition-shadow">
+                            <div class="w-10 h-10 bg-qatar-maroon text-white rounded-full flex items-center justify-center mx-auto mb-3 font-bold">4</div>
+                            <h4 class="font-bold text-sm text-qatar-navy mb-1">اعتماد الخبير</h4>
+                            <p class="text-[11px] text-slate-500">موافقة العميل والجهة على الخبير المختار وتحديد نطاق الاجتماعات والزيارات.</p>
+                        </div>
+                        <!-- خطوة 5 -->
+                        <div class="bg-white p-6 rounded-lg border border-slate-100 text-center relative z-10 hover:shadow-md transition-shadow">
+                            <div class="w-10 h-10 bg-emerald-600 text-white rounded-full flex items-center justify-center mx-auto mb-3 font-bold"><i class="fa-solid fa-check text-xs"></i></div>
+                            <h4 class="font-bold text-sm text-qatar-navy mb-1">إغلاق الاستشارة</h4>
+                            <p class="text-[11px] text-slate-500">تقديم التقرير الهندسي النهائي واعتماده بختم المنصة الرسمي للجمعية.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قسم اللجان الفنية -->
+            <div class="bg-slate-50 py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto mb-12">
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-qatar-navy">اللجان الفنية المتخصصة</h3>
+                        <div class="w-16 h-1 bg-qatar-maroon mx-auto mt-3 rounded"></div>
+                        <p class="text-sm text-slate-500 mt-3">تعمل لجاننا كحواضن معرفية ومحاور تنفيذية لتطوير ممارسات المهن الهندسية المختلفة.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- لجنة 1 -->
+                        <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-100 text-center">
+                            <div class="w-16 h-16 bg-qatar-navy/5 text-qatar-navy rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">🚧</div>
+                            <h4 class="font-bold mb-2">لجنة البنية التحتية</h4>
+                            <p class="text-xs text-slate-500">تطوير وتحديث المعايير الفنية للطرق، والجسور وشبكات الصرف بالتعاون مع أشغال.</p>
+                        </div>
+                        <!-- لجنة 2 -->
+                        <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-100 text-center">
+                            <div class="w-16 h-16 bg-qatar-maroon/5 text-qatar-maroon rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">🌱</div>
+                            <h4 class="font-bold mb-2">لجنة الاستدامة والعمارة الخضراء</h4>
+                            <p class="text-xs text-slate-500">متابعة تطبيقات المباني الصديقة للبيئة وأنظمة كفاءة استهلاك المياه والطاقة الشمسية.</p>
+                        </div>
+                        <!-- لجنة 3 -->
+                        <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-100 text-center">
+                            <div class="w-16 h-16 bg-qatar-navy/5 text-qatar-navy rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">💻</div>
+                            <h4 class="font-bold mb-2">لجنة التحول الرقمي</h4>
+                            <p class="text-xs text-slate-500">دمج التقنيات والذكاء الاصطناعي وإنترنت الأشياء في العمليات الهندسية الميدانية والمكتبية.</p>
+                        </div>
+                        <!-- لجنة 4 -->
+                        <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-100 text-center">
+                            <div class="w-16 h-16 bg-qatar-maroon/5 text-qatar-maroon rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">🏙️</div>
+                            <h4 class="font-bold mb-2">لجنة المدن الذكية</h4>
+                            <p class="text-xs text-slate-500">وضع الإستراتيجيات الحضرية للمدن والمجتمعات الحديثة لمواكبة رؤية قطر الوطنية 2030.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قسم الفعاليات الهندسية القادمة -->
+            <div class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-end mb-10">
+                    <div>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-qatar-navy">الفعاليات والندوات القادمة</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-2">عزز حضورك المعرفي وشارك في اللقاءات الهندسية الكبرى في الدوحة.</p>
+                    </div>
+                    <button onclick="navigateTo('events')" class="text-qatar-maroon font-bold text-sm hover:underline">جميع الفعاليات <i class="fa-solid fa-arrow-left mr-1"></i></button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="home-events-container">
+                    <!-- سيتم ملؤه ديناميكياً لتحديث البيانات تلقائياً -->
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= صفحة الخبراء /experts ================= -->
+        <section id="page-experts" class="page-content page-transition hidden py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- لوحة التصفية والبحث -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 mb-8">
+                    <h3 class="text-xl font-bold text-qatar-navy mb-4">البحث في دليل الخبراء المعتمدين</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="relative">
+                            <span class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </span>
+                            <input type="text" id="expert-search-input" onkeyup="filterExperts()" placeholder="ابحث باسم الخبير، أو الجامعة أو جهة العمل..." class="w-full pl-4 pr-10 py-2.5 bg-slate-50 border border-slate-200 rounded focus:outline-none focus:border-qatar-maroon text-sm">
+                        </div>
+                        <div>
+                            <select id="expert-specialty-select" onchange="filterExperts()" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded focus:outline-none focus:border-qatar-maroon text-sm">
+                                <option value="all">كل التخصصات الفنية</option>
+                                <option value="civil">الهندسة المدنية والبنية التحتية</option>
+                                <option value="architecture">العمارة والاستدامة</option>
+                                <option value="electrical">الهندسة الكهربائية والطاقة المتجددة</option>
+                                <option value="chemical">الهندسة الكيميائية والبيئية</option>
+                                <option value="mechanical">الهندسة الميكانيكية وإدارة المشاريع</option>
+                                <option value="digital">التحول الرقمي والذكاء الاصطناعي</option>
+                            </select>
+                        </div>
+                        <div>
+                            <select id="expert-exp-select" onchange="filterExperts()" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded focus:outline-none focus:border-qatar-maroon text-sm">
+                                <option value="all">سنوات الخبرة (الكل)</option>
+                                <option value="15">+10 سنوات خبرة</option>
+                                <option value="20">+20 سنة خبرة</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- شبكة عرض الخبراء -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="experts-page-grid">
+                    <!-- سيتم بناؤه ديناميكياً بالـ JS لدعم الفلترة المباشرة والبحث الفوري -->
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= صفحة خبير تفصيلية /expert/:id ================= -->
+        <section id="page-expert-profile" class="page-content page-transition hidden py-12">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <button onclick="navigateTo('experts')" class="mb-6 inline-flex items-center text-sm font-semibold text-qatar-maroon hover:underline">
+                    <i class="fa-solid fa-arrow-right ml-1"></i> العودة لقائمة الخبراء
+                </button>
+                
+                <div id="expert-profile-container">
+                    <!-- يملأ ديناميكياً بناءً على الخبير المختار -->
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= صفحة الاستشارات /consultations ================= -->
+        <section id="page-consultations" class="page-content page-transition hidden py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden mb-8">
+                    <div class="p-6 bg-qatar-navy text-white flex flex-col md:flex-row justify-between items-start md:items-center">
+                        <div>
+                            <h3 class="text-xl font-bold">إدارة الاستشارات والطلبات الفنية</h3>
+                            <p class="text-xs text-slate-300 mt-1">تتبع حالة استشاراتك الفنية والمراسلات مع الأمانة الهندسية.</p>
+                        </div>
+                        <button onclick="openRequestConsultationModal()" class="mt-4 md:mt-0 bg-qatar-maroon hover:bg-qatar-maroonHover text-white px-5 py-2 rounded text-sm font-bold transition-colors">
+                            <i class="fa-solid fa-plus ml-1.5"></i> تقديم استشارة جديدة
+                        </button>
+                    </div>
+
+                    <div class="p-6 border-b border-slate-100">
+                        <h4 class="font-bold text-slate-700 text-sm mb-4">الاستشارات الحالية المسجلة بالمنصة (نسخة تجريبية)</h4>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-right text-sm text-slate-600">
+                                <thead class="bg-slate-50 text-slate-700 font-semibold border-b border-slate-100">
+                                    <tr>
+                                        <th class="p-3">رقم الطلب</th>
+                                        <th class="p-3">عنوان الاستشارة</th>
+                                        <th class="p-3">التخصص المطلوب</th>
+                                        <th class="p-3">الخبير المرشح</th>
+                                        <th class="p-3">تاريخ التقديم</th>
+                                        <th class="p-3">حالة الطلب</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="consultations-table-body">
+                                    <!-- البيانات تملأ ديناميكياً -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= صفحة اللجان الفنية /committees ================= -->
+        <section id="page-committees" class="page-content page-transition hidden py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <h2 class="text-3xl font-extrabold text-qatar-navy">اللجان الهندسية المتخصصة بجمعية المهندسين القطرية</h2>
+                    <p class="text-sm text-slate-500 mt-3">تضم اللجان خبراء متخصصين لدراسة الظواهر الهندسية، وتقديم التوصيات وصياغة كودات البناء الوطنية بالتنسيق الفعال مع وزارات الدولة المختلفة.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- تفصيل لجنة 1 -->
+                    <div class="bg-white p-6 rounded-xl border border-slate-100 shadow-sm">
+                        <span class="text-3xl mb-4 block">🚧</span>
+                        <h3 class="text-xl font-bold text-qatar-navy mb-2">لجنة البنية التحتية</h3>
+                        <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+                            تُركز اللجنة على دراسة وتطوير خطط تصميم الطرق وشبكات الصرف بالدولة، وتوفر حلولاً استباقية لإدارة مياه الأمطار ومرونة الجسور والأنفاق.
+                        </p>
+                        <ul class="text-xs text-slate-500 space-y-2 mb-6">
+                            <li><i class="fa-solid fa-circle-check text-emerald-600 ml-1.5"></i> التنسيق مع هيئة الأشغال العامة (أشغال) في كود التشييد.</li>
+                            <li><i class="fa-solid fa-circle-check text-emerald-600 ml-1.5"></i> تنظيم ندوات دورية لمناقشة شبكات التصريف المتقدمة.</li>
+                        </ul>
+                        <button onclick="openAlertModal('الاشتراك باللجنة تطلب ترخيص درجة مهندس استشاري معتمد من لجنة القبول بوزارة البلدية.')" class="text-qatar-maroon font-bold text-xs hover:underline">طلب انضمام للجنة <i class="fa-solid fa-arrow-left mr-1"></i></button>
+                    </div>
+
+                    <!-- تفصيل لجنة 2 -->
+                    <div class="bg-white p-6 rounded-xl border border-slate-100 shadow-sm">
+                        <span class="text-3xl mb-4 block">🌱</span>
+                        <h3 class="text-xl font-bold text-qatar-navy mb-2">لجنة الاستدامة والعمارة الخضراء</h3>
+                        <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+                            تقوم بوضع الأدلة الاسترشادية لتصميم المباني منخفضة الانبعاثات الكربونية والترويج لتبني التقنيات الموفرة للمياه وإعادة تدوير المخلفات الإنشائية في دولة قطر.
+                        </p>
+                        <ul class="text-xs text-slate-500 space-y-2 mb-6">
+                            <li><i class="fa-solid fa-circle-check text-emerald-600 ml-1.5"></i> ورش عمل مشتركة مع المجلس القطري للمباني الخضراء.</li>
+                            <li><i class="fa-solid fa-circle-check text-emerald-600 ml-1.5"></i> مراجعة معايير نظام "جي ساس" للمنشآت الحديثة.</li>
+                        </ul>
+                        <button onclick="openAlertModal('تم فتح باب التقديم للعضوية الدورية لعام 2026، يشترط وجود منشور بحثي أو إسهام ملموس في مجال الطاقة المتجددة.')" class="text-qatar-maroon font-bold text-xs hover:underline">طلب انضمام للجنة <i class="fa-solid fa-arrow-left mr-1"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= صفحة المكتبة الهندسية /library ================= -->
+        <section id="page-library" class="page-content page-transition hidden py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <h2 class="text-3xl font-extrabold text-qatar-navy">المكتبة والمستندات الهندسية الفنية</h2>
+                    <p class="text-sm text-slate-500 mt-3">منصة موحدة لتحميل المراجع الهندسية، أوراق العمل البحثية، والأكواد المعتمدة في دولة قطر.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- وثيقة 1 -->
+                    <div class="bg-white p-6 rounded-xl border border-slate-100 shadow-sm relative overflow-hidden flex flex-col justify-between">
+                        <div class="absolute top-0 right-0 w-2 h-full bg-qatar-maroon"></div>
+                        <div>
+                            <span class="text-xs text-slate-400 font-semibold block uppercase">PDF / كود إرشادي</span>
+                            <h4 class="font-bold text-lg text-qatar-navy mt-2 mb-4">كود البناء القطري الموحد - إصدار 2024</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed mb-6">المعايير الهندسية الوطنية الشاملة لكافة عمليات البناء، والتشييد، والمواصفات الميكانيكية والكهربائية.</p>
+                        </div>
+                        <div class="flex items-center justify-between text-xs font-semibold pt-4 border-t border-slate-100">
+                            <span class="text-slate-500"><i class="fa-solid fa-file-pdf text-red-500 ml-1"></i> 14.2 MB</span>
+                            <a href="#" onclick="openAlertModal('تحميل الملف متاح حصرياً للأعضاء المسجلين بالجمعية.')" class="text-qatar-maroon hover:underline">تحميل المرجع <i class="fa-solid fa-download mr-1"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- وثيقة 2 -->
+                    <div class="bg-white p-6 rounded-xl border border-slate-100 shadow-sm relative overflow-hidden flex flex-col justify-between">
+                        <div class="absolute top-0 right-0 w-2 h-full bg-qatar-navy"></div>
+                        <div>
+                            <span class="text-xs text-slate-400 font-semibold block uppercase">PDF / ورقة عمل</span>
+                            <h4 class="font-bold text-lg text-qatar-navy mt-2 mb-4">دراسة مرونة البنية التحتية لمواجهة الأمطار الاستثنائية</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed mb-6">أطروحة مقدمة من اللجنة الفنية للبنية التحتية حول تحسين قدرة استيعاب وتصريف السيول في المواقع الرئيسية بالدوحة.</p>
+                        </div>
+                        <div class="flex items-center justify-between text-xs font-semibold pt-4 border-t border-slate-100">
+                            <span class="text-slate-500"><i class="fa-solid fa-file-pdf text-red-500 ml-1"></i> 4.8 MB</span>
+                            <a href="#" onclick="openAlertModal('تم بدء التحميل التلقائي لملف الدراسة الفنية المفتوح للجمهور.')" class="text-qatar-maroon hover:underline">تحميل المرجع <i class="fa-solid fa-download mr-1"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- وثيقة 3 -->
+                    <div class="bg-white p-6 rounded-xl border border-slate-100 shadow-sm relative overflow-hidden flex flex-col justify-between">
+                        <div class="absolute top-0 right-0 w-2 h-full bg-[#D4AF37]"></div>
+                        <div>
+                            <span class="text-xs text-slate-400 font-semibold block uppercase">PDF / دليل إرشادي</span>
+                            <h4 class="font-bold text-lg text-qatar-navy mt-2 mb-4">دليل معايير ترخيص وتصنيف المهندسين بقطر</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed mb-6">اللوائح والشروط والأوراق المطلوبة للتقديم على درجات التسجيل والتصنيف المهني بلجنة القبول بوزارة البلدية.</p>
+                        </div>
+                        <div class="flex items-center justify-between text-xs font-semibold pt-4 border-t border-slate-100">
+                            <span class="text-slate-500"><i class="fa-solid fa-file-pdf text-red-500 ml-1"></i> 2.1 MB</span>
+                            <a href="#" onclick="openAlertModal('الدليل مجاني ومتاح لكافة الممارسين والمهندسين بدولة قطر.')" class="text-qatar-maroon hover:underline">تحميل المرجع <i class="fa-solid fa-download mr-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= صفحة الفعاليات /events ================= -->
+        <section id="page-events" class="page-content page-transition hidden py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <h2 class="text-3xl font-extrabold text-qatar-navy">منتدى الفعاليات والمؤتمرات الهندسية</h2>
+                    <p class="text-sm text-slate-500 mt-3">سجل وشارك في ورش العمل التخصصية والمؤتمرات الدولية المقامة في قطر لتبادل المعرفة المهنية.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="events-page-grid">
+                    <!-- يملأ ديناميكياً لتشابه الفعاليات وضمان سلاسة التصميم -->
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= صفحة عن المنصة /about ================= -->
+        <section id="page-about" class="page-content page-transition hidden py-12">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-white p-8 rounded-xl border border-slate-100 shadow-sm leading-relaxed text-slate-600">
+                    <h2 class="text-3xl font-extrabold text-qatar-navy mb-4 text-center">عن منصة خبراء جمعية المهندسين القطرية</h2>
+                    <div class="w-16 h-1 bg-qatar-maroon mx-auto mb-8 rounded"></div>
+                    
+                    <p class="mb-4">
+                        تعد **منصة خبراء جمعية المهندسين القطرية** نافذة حضارية تهدف إلى تيسير الاستشارات الفنية والخبرات بين الكادر القطري المؤهل وكافة الهيئات الحكومية وشبه الحكومية والمؤسسات والشركات الخاصة. تساهم الجمعية عبر هذه المنصة في ضمان أن تدار المشاريع الوطنية بقمة المهنية والاحتراف الهندسي.
+                    </p>
+                    <p class="mb-6">
+                        تجمع المنصة تخصصات نادرة وخبرات تزيد عن عقود من العطاء المهني لضمان الرقابة الدقيقة والتقديم الأمثل لأحدث الاستشارات والتوصيات ذات القيمة المضافة.
+                    </p>
+
+                    <h3 class="font-bold text-lg text-qatar-navy mb-3">رؤيتنا ورسالتنا:</h3>
+                    <ul class="space-y-2 text-sm mb-6 list-disc list-inside">
+                        <li>بناء مجتمع هندسي رقمي ذكي قادر على معالجة المشكلات التقنية وتطوير البنية الحضرية للدولة.</li>
+                        <li>تقديم منصة حيادية مستقلة تقدم الدعم الفني والقضائي لجميع النزاعات والمشروعات الإنشائية الكبرى.</li>
+                        <li>تمكين المواهب الهندسية القطرية وتوثيق مسيرتها المهنية لتظل مرجعاً أساسياً في تنمية الوطن.</li>
+                    </ul>
+
+                    <div class="bg-slate-50 p-4 rounded-lg text-xs text-slate-500 border-l-4 border-qatar-maroon">
+                        ملاحظة: هذا النظام هو نموذج تجريبي مصمم لعرض الواجهات وسلوك العمل التفاعلي للمنصة لدعم جمعية المهندسين القطرية لغايات اتخاذ القرار والتطوير الفني.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= صفحة تسجيل الدخول /login ================= -->
+        <section id="page-login" class="page-content page-transition hidden py-16">
+            <div class="max-w-md mx-auto px-4">
+                <div class="bg-white p-8 rounded-xl shadow-md border border-slate-100">
+                    <div class="text-center mb-6">
+                        <span class="w-16 h-16 bg-qatar-navy/5 text-qatar-navy rounded-full flex items-center justify-center mx-auto text-2xl mb-3">🔒</span>
+                        <h3 class="text-xl font-bold text-qatar-navy">تسجيل الدخول للمنصة الرقمية</h3>
+                        <p class="text-xs text-slate-400 mt-1">تتيح لك العضوية تتبع استشاراتك والتحكم بملفك كخبير معتمد</p>
+                    </div>
+
+                    <form onsubmit="handleLogin(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">البريد الإلكتروني المهني</label>
+                            <input type="email" id="login-email" required value="engineer@qse.org.qa" class="w-full px-3 py-2 border border-slate-200 rounded focus:outline-none focus:border-qatar-maroon text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">كلمة المرور</label>
+                            <input type="password" id="login-password" required value="123456" class="w-full px-3 py-2 border border-slate-200 rounded focus:outline-none focus:border-qatar-maroon text-sm">
+                        </div>
+                        <div class="flex items-center justify-between text-xs text-slate-500">
+                            <label class="flex items-center space-x-1.5 space-x-reverse">
+                                <input type="checkbox" checked class="rounded border-slate-300 text-qatar-maroon focus:ring-qatar-maroon">
+                                <span>تذكرني</span>
+                            </label>
+                            <a href="#" class="hover:underline text-qatar-maroon">نسيت كلمة المرور؟</a>
+                        </div>
+                        <button type="submit" class="w-full bg-qatar-maroon hover:bg-qatar-maroonHover text-white py-2.5 rounded font-bold text-sm transition-all shadow">
+                            دخول (حساب تجريبي)
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= صفحة لوحة التحكم /dashboard ================= -->
+        <section id="page-dashboard" class="page-content page-transition hidden py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- عنوان لوحة التحكم والبيانات السريعة -->
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8">
+                    <div>
+                        <h2 class="text-2xl font-bold text-qatar-navy">مرحباً بك م. خالد المهندي</h2>
+                        <p class="text-xs text-slate-500 mt-1">لوحة التحكم السريعة الخاصة بالخبير الاستشاري المعتمد لدى الجمعية</p>
+                    </div>
+                    <div class="mt-4 md:mt-0 flex space-x-2 space-x-reverse">
+                        <button onclick="navigateTo('home')" class="bg-white border border-slate-200 text-slate-600 text-xs px-4 py-2 rounded font-bold hover:bg-slate-50">خروج</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- العمود الأيمن: إحصائيات سريعة للتحكم -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div class="bg-white p-5 rounded-xl border border-slate-100 shadow-sm">
+                                <span class="text-xs text-slate-400 font-bold">الاستشارات قيد المراجعة</span>
+                                <span class="block text-3xl font-bold text-qatar-navy mt-1">2</span>
+                            </div>
+                            <div class="bg-white p-5 rounded-xl border border-slate-100 shadow-sm">
+                                <span class="text-xs text-slate-400 font-bold">الاستشارات المكتملة</span>
+                                <span class="block text-3xl font-bold text-qatar-maroon mt-1">11</span>
+                            </div>
+                            <div class="bg-white p-5 rounded-xl border border-slate-100 shadow-sm">
+                                <span class="text-xs text-slate-400 font-bold">الندوات والمحاضرات المقررة</span>
+                                <span class="block text-3xl font-bold text-emerald-600 mt-1">1</span>
+                            </div>
+                        </div>
+
+                        <!-- جدول المهام الموكلة للخبير -->
+                        <div class="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden">
+                            <div class="p-5 border-b border-slate-100 flex justify-between items-center">
+                                <h4 class="font-bold text-qatar-navy text-sm">المهام والاستشارات الموكلة لسيادتكم</h4>
+                                <span class="bg-amber-100 text-amber-800 text-[10px] px-2 py-0.5 rounded font-bold">مطلوب رد</span>
+                            </div>
+                            <div class="p-5">
+                                <div class="space-y-4">
+                                    <div class="p-3 bg-amber-50/50 border border-amber-100 rounded-lg flex flex-col sm:flex-row justify-between items-start sm:items-center">
+                                        <div>
+                                            <h5 class="font-bold text-xs text-slate-800">مراجعة تصاميم جسور الوكرة الذكية</h5>
+                                            <p class="text-[10px] text-slate-500 mt-0.5">طلب استشارة من وزارة المواصلات - مطلوب إبداء الرأي المبدئي قبل 10 فبراير.</p>
+                                        </div>
+                                        <button onclick="openAlertModal('تم قبول طلب المراجعة وسيتم فتح ملف التصاميم للتحميل.')" class="mt-2 sm:mt-0 bg-qatar-maroon text-white text-[10px] font-bold px-3 py-1.5 rounded hover:bg-qatar-maroonHover">مراجعة والقبول</button>
+                                    </div>
+
+                                    <div class="p-3 bg-slate-50 border border-slate-100 rounded-lg flex flex-col sm:flex-row justify-between items-start sm:items-center opacity-85">
+                                        <div>
+                                            <h5 class="font-bold text-xs text-slate-800">اعتماد الكود الإنشائي لمباني الاستدامة بمدينة لوسيل</h5>
+                                            <p class="text-[10px] text-slate-500 mt-0.5">تم صياغة التقرير النهائي واعتماده من الجمعية.</p>
+                                        </div>
+                                        <span class="mt-2 sm:mt-0 text-emerald-600 font-bold text-[10px] bg-emerald-50 px-2 py-1 rounded"><i class="fa-solid fa-check ml-1"></i> مكتمل ومعتمد</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- العمود الأيسر: الإشعارات الفنية والرسائل -->
+                    <div class="space-y-6">
+                        <div class="bg-white p-5 rounded-xl border border-slate-100 shadow-sm">
+                            <h4 class="font-bold text-qatar-navy text-sm mb-4">الإشعارات الإدارية والتنبيهات</h4>
+                            <div class="space-y-3 text-xs">
+                                <div class="pb-3 border-b border-slate-50">
+                                    <span class="text-[10px] text-qatar-maroon font-bold block">امس، 12:40 م</span>
+                                    <p class="text-slate-600 mt-1">تذكير: موعد اجتماع لجنة البنية التحتية المقبل بقاعة الاجتماعات بالهلال.</p>
+                                </div>
+                                <div class="pb-3 border-b border-slate-50">
+                                    <span class="text-[10px] text-qatar-maroon font-bold block">4 فبراير 2026</span>
+                                    <p class="text-slate-600 mt-1">تم إقرار ورقتكم البحثية بخصوص حماية المنشآت الخرسانية في المؤتمر الهندسي السنوي.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- ================= فوتر المنصة (Footer) ================= -->
+    <footer class="bg-qatar-navy text-white pt-16 pb-8 border-t-4 border-qatar-maroon">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <!-- نبذة سريعة -->
+                <div>
+                    <div class="flex items-center space-x-3 space-x-reverse mb-4">
+                        <div class="w-10 h-10 bg-white rounded flex items-center justify-center text-qatar-navy font-bold text-lg border-b-2 border-qatar-maroon">
+                            QSE
+                        </div>
+                        <h4 class="font-bold text-sm">جمعية المهندسين القطرية</h4>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed mb-4">منصة وطنية متخصصة لتوثيق ومطابقة الخبرات الهندسية من أجل ريادة المشروعات الوطنية الكبرى بالدولة وفق أعلى معايير الجودة والاستدامة.</p>
+                </div>
+
+                <!-- روابط التنقل السريع -->
+                <div>
+                    <h5 class="font-bold text-sm border-r-4 border-qatar-maroon pr-2 mb-4">روابط سريعة</h5>
+                    <ul class="space-y-2.5 text-xs text-slate-300">
+                        <li><button onclick="navigateTo('home')" class="hover:text-qatar-gold transition-colors text-right w-full">الصفحة الرئيسية</button></li>
+                        <li><button onclick="navigateTo('experts')" class="hover:text-qatar-gold transition-colors text-right w-full">استعراض الخبراء</button></li>
+                        <li><button onclick="navigateTo('consultations')" class="hover:text-qatar-gold transition-colors text-right w-full">الاستشارات والطلبات الفنية</button></li>
+                        <li><button onclick="navigateTo('library')" class="hover:text-qatar-gold transition-colors text-right w-full">المكتبة الفنية والوثائق</button></li>
+                    </ul>
+                </div>
+
+                <!-- اللجان والفعاليات -->
+                <div>
+                    <h5 class="font-bold text-sm border-r-4 border-qatar-maroon pr-2 mb-4">اللجان والأنشطة</h5>
+                    <ul class="space-y-2.5 text-xs text-slate-300">
+                        <li><button onclick="navigateTo('committees')" class="hover:text-qatar-gold transition-colors text-right w-full">لجنة البنية التحتية</button></li>
+                        <li><button onclick="navigateTo('committees')" class="hover:text-qatar-gold transition-colors text-right w-full">لجنة العمارة الخضراء</button></li>
+                        <li><button onclick="navigateTo('events')" class="hover:text-qatar-gold transition-colors text-right w-full">الفعاليات الهندسية المقررة</button></li>
+                    </ul>
+                </div>
+
+                <!-- معلومات الاتصال -->
+                <div>
+                    <h5 class="font-bold text-sm border-r-4 border-qatar-maroon pr-2 mb-4">اتصل بنا</h5>
+                    <ul class="space-y-3 text-xs text-slate-300">
+                        <li><i class="fa-regular fa-envelope ml-2 text-qatar-gold"></i> info@qse.org.qa</li>
+                        <li><i class="fa-solid fa-phone ml-2 text-qatar-gold"></i> +974 4441 2444</li>
+                        <li><i class="fa-solid fa-location-dot ml-2 text-qatar-gold"></i> الهلال، الدوحة، دولة قطر</li>
+                        <li class="pt-2 flex space-x-3 space-x-reverse text-base">
+                            <a href="#" class="hover:text-qatar-gold"><i class="fa-brands fa-x-twitter"></i></a>
+                            <a href="#" class="hover:text-qatar-gold"><i class="fa-brands fa-linkedin"></i></a>
+                            <a href="#" class="hover:text-qatar-gold"><i class="fa-brands fa-instagram"></i></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- حقوق الطبع -->
+            <div class="border-t border-slate-800 pt-6 text-center text-xs text-slate-400 flex flex-col md:flex-row justify-between items-center">
+                <p>© 2026 جمعية المهندسين القطرية. جميع الحقوق محفوظة.</p>
+                <div class="flex space-x-4 space-x-reverse mt-2 md:mt-0 text-[10px]">
+                    <a href="#" class="hover:underline">شروط الاستخدام</a>
+                    <a href="#" class="hover:underline">سياسة الخصوصية والسرية</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- ================= نموذج طلب الاستشارة التفاعلي (Modal) ================= -->
+    <div id="request-consultation-modal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-xl shadow-xl border border-slate-100 max-w-lg w-full overflow-hidden transform transition-transform scale-95 duration-300">
+            <div class="bg-qatar-navy text-white px-6 py-4 flex justify-between items-center">
+                <h3 class="font-bold text-base"><i class="fa-solid fa-file-signature ml-1.5"></i> تقديم طلب استشارة فنية جديدة</h3>
+                <button onclick="closeRequestConsultationModal()" class="text-white hover:text-qatar-gold text-xl"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="handleConsultationFormSubmit(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">الجهة الطالبة للاستشارة</label>
+                    <input type="text" id="consultation-org" required placeholder="مثال: وزارة البلدية، أو شركة الخليج للإنشاءات..." class="w-full px-3 py-2 border border-slate-200 rounded focus:outline-none focus:border-qatar-maroon text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">عنوان موضوع الاستشارة</label>
+                    <input type="text" id="consultation-title" required placeholder="مثال: دراسة تصدعات خرسانية في مبنى إداري" class="w-full px-3 py-2 border border-slate-200 rounded focus:outline-none focus:border-qatar-maroon text-xs">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">التخصص المطلوب</label>
+                        <select id="consultation-specialty" class="w-full px-3 py-2 border border-slate-200 rounded focus:outline-none focus:border-qatar-maroon text-xs">
+                            <option value="هندسة مدنية">هندسة مدنية</option>
+                            <option value="عمارة واستدامة">عمارة واستدامة</option>
+                            <option value="هندسة كهربائية">هندسة كهربائية</option>
+                            <option value="التحول الرقمي">التحول الرقمي</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">مستوى الأهمية والاستعجال</label>
+                        <select id="consultation-urgency" class="w-full px-3 py-2 border border-slate-200 rounded focus:outline-none focus:border-qatar-maroon text-xs">
+                            <option value="عادي">اعتيادي</option>
+                            <option value="هام">عاجل وهام</option>
+                            <option value="طارئ جداً">حالة طارئة جداً</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">وصف تفصيلي للمشكلة والطلب</label>
+                    <textarea id="consultation-desc" rows="3" required placeholder="يرجى كتابة أهم التفاصيل الفنية المطلوبة..." class="w-full px-3 py-2 border border-slate-200 rounded focus:outline-none focus:border-qatar-maroon text-xs"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-qatar-maroon hover:bg-qatar-maroonHover text-white py-2.5 rounded font-bold text-xs transition-colors shadow">
+                    إرسال الطلب للأمانة الفنية للجمعية
+                </button>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- ================= نافذة التنبيهات العامة (Modal) ================= -->
+    <div id="alert-modal" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-lg max-w-sm w-full p-6 text-center shadow-lg border border-slate-100">
+            <span class="text-3xl text-qatar-maroon mb-3 block"><i class="fa-solid fa-circle-info"></i></span>
+            <p id="alert-message" class="text-xs text-slate-600 mb-5 leading-relaxed">رسالة التنبيه</p>
+            <button onclick="closeAlertModal()" class="bg-qatar-navy hover:bg-qatar-navyLight text-white px-5 py-2 rounded text-xs font-bold">موافق</button>
+        </div>
+    </div>
+
+
+    <!-- ================= شريط التنبيه العائم المؤقت (Toast) ================= -->
+    <div id="toast-notification" class="fixed bottom-5 left-5 bg-slate-800 text-white px-4 py-3 rounded-lg shadow-lg text-xs font-semibold z-50 hidden transition-transform flex items-center space-x-2 space-x-reverse">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+        <span id="toast-text">تم تنفيذ العملية بنجاح!</span>
+    </div>
+
+
+    <!-- ================= نصوص الجافاسكريبت والمحرك الفعلي للمنصة ================= -->
+    <script>
+        // قواعد البيانات المحلية الافتراضية للديمو
+        const expertsData = [
+            {
+                id: 1,
+                name: "م. خالد المهندي",
+                specialty: "civil",
+                specialtyName: "الهندسة المدنية والبنية التحتية",
+                experience: 22,
+                image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=250",
+                bio: "حاصل على درجة الماجستير من جامعة ليدز البريطانية، عمل كمدير فني في مشاريع البنية التحتية الكبرى والجسور والأنفاق في أشغال لأكثر من 20 سنة.",
+                projects: ["مشروع تطوير شبكة طرق لوسيل", "تصميم شبكة مياه أمطار الدوحة الغربية"],
+                certificates: ["تصنيف فئة أولى بوزارة البلدية Q-Grade 1", "عضوية معهد الهندسة المدنية البريطاني ICE"]
+            },
+            {
+                id: 2,
+                name: "م. عائشة الباكر",
+                specialty: "architecture",
+                specialtyName: "الهندسة المعمارية واستدامة المباني",
+                experience: 18,
+                image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=250",
+                bio: "متخصصة في العمارة المستدامة وتطبيقات المباني الخضراء صفرية الانبعاثات. ساهمت في مراجعة كود المباني المستدامة لمشيرب.",
+                projects: ["تنسيق المعايير الخضراء في مشروع مشيرب قلب الدوحة", "تصميم مجمع الفعاليات الرياضية المستدام"],
+                certificates: ["شهادة LEED AP من المجلس الأمريكي للأبنية الخضراء", "جائزة التميز المعماري لدول مجلس التعاون"]
+            },
+            {
+                id: 3,
+                name: "د. محمد الكواري",
+                specialty: "electrical",
+                specialtyName: "الهندسة الكهربائية والطاقة المتجددة",
+                experience: 25,
+                image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=250",
+                bio: "أستاذ مشارك سابق بجامعة قطر وعضو اللجنة الدائمة لترشيد استهلاك الكهرباء والمياه في كهرماء. متخصص في الشبكات الكهربائية الذكية وطاقة الخلايا الشمسية.",
+                projects: ["دراسة الربط الكهربائي الذكي للملاعب المونديالية", "منظومة الخلايا الكهروضوئية بمدينة لوسيل"],
+                certificates: ["زمالة معهد مهندسي الكهرباء والإلكترونيات IEEE", "استشاري أول معتمد في كهرماء"]
+            },
+            {
+                id: 4,
+                name: "م. فاطمة الأنصاري",
+                specialty: "chemical",
+                specialtyName: "الهندسة الكيميائية والبيئية",
+                experience: 15,
+                image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=250",
+                bio: "خبيرة في التقييم البيئي والتخلص من النفايات الصناعية والمحاكاة الكيميائية للعمليات البتروكيماوية في مدينة مسيعيد الصناعية.",
+                projects: ["تقييم الأثر البيئي لمحطة معالجة مياه الصرف بالدوحة الشمالية", "استخلاص الهيدروجين النظيف بقطر للطاقة"],
+                certificates: ["شهادة مدقق بيئي دولي معتمد ISO 14001", "عضوية الجمعية الأمريكية للكيميائيين AIChE"]
+            },
+            {
+                id: 5,
+                name: "م. جاسم الجابر",
+                specialty: "mechanical",
+                specialtyName: "الهندسة الميكانيكية وإدارة المشاريع",
+                experience: 20,
+                image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=250",
+                bio: "خبير ميكانيكي متميز في تخطيط أنظمة التدفئة والتهوية الكبرى وتبريد المناطق (District Cooling). أدار محافظ مشاريع صناعية واعدة.",
+                projects: ["تصميم نظام التبريد المركزي لمنطقة لوسيل مارينا", "إعادة هيكلة الصيانة الوقائية بمحطة راس لفان للكهرباء"],
+                certificates: ["شهادة مدير مشروع محترف PMP من معهد إدارة المشاريع PMI", "استشاري تصاميم ميكانيكية مصنف بقطر"]
+            },
+            {
+                id: 6,
+                name: "م. ريم السليطي",
+                specialty: "digital",
+                specialtyName: "التحول الرقمي ونظم معلومات البناء",
+                experience: 12,
+                image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=250",
+                bio: "متخصصة في تطبيق نمذجة معلومات البناء (BIM) وحوكمة البيانات الهندسية في الدوائر الخدمية باستخدام تقنيات الذكاء الاصطناعي وإنترنت الأشياء.",
+                projects: ["نمذجة أصول البنية التحتية الرقمية لبلدية الريان", "تطوير تطبيق الخرائط الجغرافية الذكية بالجمعية"],
+                certificates: ["الرخصة المهنية في نمذجة أصول البناء BIM Level 2", "شهادة هندسة نظم البيانات الحضرية"]
+            }
+        ];
+
+        let consultationsData = [
+            { id: "QSE-1004", title: "تقييم التصدعات الإنشائية بمستودعات بريد قطر", org: "الشركة الوطنية للخدمات اللوجستية", specialty: "هندسة مدنية", date: "01 فبراير 2026", status: "تحت المعالجة", expert: "م. خالد المهندي" },
+            { id: "QSE-0992", title: "دراسة كفاءة العزل الحراري لمشروع أبراج لوسيل", org: "لجنة المشاريع الخاصة بالإسكان", specialty: "عمارة واستدامة", date: "15 يناير 2026", status: "تم الاعتماد", expert: "م. عائشة الباكر" },
+            { id: "QSE-0845", title: "مراجعة مخططات المحطات الشمسية لكهرماء", org: "المؤسسة العامة القطرية للكهرباء والماء", specialty: "هندسة كهربائية", date: "10 ديسمبر 2025", status: "مغلقة", expert: "د. محمد الكواري" }
+        ];
+
+        const eventsData = [
+            { id: 1, title: "مؤتمر الهندسة المستدامة وتقنيات البناء 2026", loc: "فندق شيراتون جراند الدوحة", date: "15 سبتمبر 2026", desc: "محفل دولي هائل لمناقشة أحدث تقنيات تصفير الانبعاثات الكربونية في تشييد الأبنية بالدولة." },
+            { id: 2, title: "ندوة الذكاء الاصطناعي وإدارة البيانات الهندسية", loc: "مقر جمعية المهندسين القطرية - الهلال", date: "02 مارس 2026", desc: "محاضرة تطبيقية تركز على استخدام الخوارزميات المتقدمة في حصر وتحديد كلفة المشروعات المعقدة." },
+            { id: 3, title: "ورشة عمل كود البناء القطري والتراخيص المهنية", loc: "قاعة الشيخ جاسم بالجمعية", date: "24 فبراير 2026", desc: "دورة مكثفة لشرح اللائحة المحدثة لتأهيل المهندسين لنيل الدرجات الاستشارية." }
+        ];
+
+        const notificationsList = [
+            "تنبيه: تم فتح باب التسجيل الإلكتروني في المؤتمر السنوي للمهندسين 2026.",
+            "إشعار: كود البناء المحدث متوفر حالياً بالمكتبة للتحميل المباشر.",
+            "مستجدات: انعقاد ملتقى المهندسات القطريات غداً الأربعاء بمقر الجمعية."
+        ];
+        let currentNotificationIndex = 0;
+
+        // إدارة التنقل وحالة الملاحة في SPA
+        function navigateTo(pageId, param = null) {
+            // إخفاء كافة الصفحات
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(p => p.classList.add('hidden'));
+
+            // إظهار الصفحة المستهدفة
+            const targetPage = document.getElementById('page-' + pageId);
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // تحديث كلاسات روابط التنقل النشطة (Active State)
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('text-qatar-maroon', 'border-b-2', 'border-qatar-maroon', 'font-bold');
+            });
+            const activeLink = document.getElementById('nav-' + pageId);
+            if (activeLink) {
+                activeLink.classList.add('text-qatar-maroon', 'border-b-2', 'border-qatar-maroon', 'font-bold');
+            }
+
+            // التعامل مع البارامترات الخاصة بالصفحات
+            if (pageId === 'experts') {
+                document.getElementById('expert-specialty-select').value = param || 'all';
+                filterExperts();
+            } else if (pageId === 'expert-profile' && param) {
+                renderExpertProfile(param);
+            }
+
+            // تحديث لوحة التحكم
+            if (pageId === 'dashboard') {
+                document.getElementById('btn-login-header').innerHTML = `<i class="fa-solid fa-chart-line ml-1.5"></i> لوحة التحكم`;
+                document.getElementById('btn-login-header').onclick = () => navigateTo('dashboard');
+            }
+        }
+
+        // تبديل قائمة الموبايل
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // تنبيه الإشعارات العلوي المتغير
+        function changeNotification() {
+            currentNotificationIndex = (currentNotificationIndex + 1) % notificationsList.length;
+            document.getElementById('notification-text').innerText = notificationsList[currentNotificationIndex];
+        }
+
+        // عرض الخبراء المتميزين بالرئيسية
+        function renderFeaturedExperts() {
+            const grid = document.getElementById('featured-experts-grid');
+            grid.innerHTML = "";
+            
+            // نأخذ أول 6 خبراء
+            expertsData.slice(0, 6).forEach(exp => {
+                grid.innerHTML += `
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-md transition-all group">
+                        <div class="h-2 bg-gradient-to-l from-qatar-navy to-qatar-maroon"></div>
+                        <div class="p-6 flex items-start space-x-4 space-x-reverse">
+                            <img src="${exp.image}" alt="${exp.name}" class="w-16 h-16 rounded-full object-cover border-2 border-slate-100">
+                            <div>
+                                <h4 class="font-bold text-slate-800 group-hover:text-qatar-maroon transition-colors">${exp.name}</h4>
+                                <p class="text-xs text-qatar-maroon font-semibold mt-1">${exp.specialtyName}</p>
+                                <div class="flex items-center space-x-2 space-x-reverse mt-2 text-xs text-slate-500">
+                                    <span><i class="fa-solid fa-briefcase ml-1 text-qatar-gold"></i> ${exp.experience} سنة خبرة</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex justify-between items-center text-xs">
+                            <span class="text-slate-400">عضوية برقم: QSE-0${exp.id}93</span>
+                            <button onclick="navigateTo('expert-profile', ${exp.id})" class="text-qatar-navy font-bold hover:text-qatar-maroon transition-colors">عرض ملف الخبير <i class="fa-solid fa-chevron-left mr-1"></i></button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // تصفية وعرض دليل الخبراء بصفحة /experts
+        function filterExperts() {
+            const query = document.getElementById('expert-search-input').value.toLowerCase();
+            const spec = document.getElementById('expert-specialty-select').value;
+            const expFilter = document.getElementById('expert-exp-select').value;
+            const grid = document.getElementById('experts-page-grid');
+            grid.innerHTML = "";
+
+            const filtered = expertsData.filter(exp => {
+                const matchesQuery = exp.name.toLowerCase().includes(query) || exp.bio.toLowerCase().includes(query);
+                const matchesSpec = (spec === 'all') || (exp.specialty === spec);
+                
+                let matchesExp = true;
+                if (expFilter === '15') matchesExp = exp.experience >= 15;
+                if (expFilter === '20') matchesExp = exp.experience >= 20;
+
+                return matchesQuery && matchesSpec && matchesExp;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400 text-xs">عذراً، لم نجد خبراء يطابقون خيارات البحث المحددة.</div>`;
+                return;
+            }
+
+            filtered.forEach(exp => {
+                grid.innerHTML += `
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-md transition-all">
+                        <div class="p-6">
+                            <div class="flex items-center space-x-4 space-x-reverse mb-4">
+                                <img src="${exp.image}" alt="${exp.name}" class="w-14 h-14 rounded-full object-cover border border-slate-200">
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-sm">${exp.name}</h4>
+                                    <p class="text-[11px] text-qatar-maroon font-semibold">${exp.specialtyName}</p>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-500 line-clamp-3 leading-relaxed mb-4">${exp.bio}</p>
+                            <div class="flex justify-between items-center text-xs pt-4 border-t border-slate-50">
+                                <span class="font-bold text-slate-700">${exp.experience} سنة خبرة مهنية</span>
+                                <button onclick="navigateTo('expert-profile', ${exp.id})" class="bg-qatar-navy text-white px-3 py-1.5 rounded text-[11px] font-semibold hover:bg-qatar-navyLight transition-colors">عرض السيرة التفصيلية</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // عرض السيرة الفردية التفصيلية للخبير
+        function renderExpertProfile(id) {
+            const exp = expertsData.find(e => e.id === id);
+            const container = document.getElementById('expert-profile-container');
+            if (!exp) return;
+
+            let projectsHtml = exp.projects.map(p => `<li><i class="fa-solid fa-circle-check text-qatar-maroon ml-2"></i> ${p}</li>`).join("");
+            let certsHtml = exp.certificates.map(c => `<li><i class="fa-solid fa-ribbon text-qatar-gold ml-2"></i> ${c}</li>`).join("");
+
+            container.innerHTML = `
+                <div class="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden">
+                    <div class="bg-qatar-navy p-8 text-white flex flex-col md:flex-row items-center space-y-4 md:space-y-0 md:space-x-6 md:space-x-reverse">
+                        <img src="${exp.image}" alt="${exp.name}" class="w-24 h-24 rounded-full object-cover border-4 border-white/20">
+                        <div class="text-center md:text-right">
+                            <span class="bg-qatar-maroon text-white text-[10px] px-2.5 py-1 rounded font-bold uppercase tracking-wide">خبير معتمد أول</span>
+                            <h3 class="text-2xl font-bold mt-2">${exp.name}</h3>
+                            <p class="text-slate-300 text-sm mt-1">${exp.specialtyName}</p>
+                        </div>
+                    </div>
+
+                    <div class="p-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- معلومات السيرة -->
+                        <div class="md:col-span-2 space-y-6">
+                            <div>
+                                <h4 class="font-bold text-qatar-navy text-base mb-2 border-r-4 border-qatar-maroon pr-2">الملخص المهني للسيرة</h4>
+                                <p class="text-sm text-slate-600 leading-relaxed">${exp.bio}</p>
+                            </div>
+
+                            <div>
+                                <h4 class="font-bold text-qatar-navy text-base mb-2 border-r-4 border-qatar-maroon pr-2">أبرز المشروعات الاستشارية الوطنية</h4>
+                                <ul class="text-xs text-slate-600 space-y-2 mt-3">
+                                    ${projectsHtml}
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- البطاقة الجانبية -->
+                        <div class="space-y-6">
+                            <div class="bg-slate-50 p-5 rounded-xl border border-slate-100">
+                                <h4 class="font-bold text-qatar-navy text-sm mb-3">الاعتمادات المهنية</h4>
+                                <ul class="text-xs text-slate-600 space-y-2.5">
+                                    ${certsHtml}
+                                </ul>
+                            </div>
+
+                            <button onclick="openRequestConsultationModalWithExpert('${exp.name}')" class="w-full bg-qatar-maroon hover:bg-qatar-maroonHover text-white py-3 rounded font-bold text-xs transition-colors shadow">
+                                <i class="fa-regular fa-comments ml-1.5"></i> طلب استشارة مباشرة من الخبير
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // تحديث جدول الاستشارات التفاعلي
+        function renderConsultations() {
+            const body = document.getElementById('consultations-table-body');
+            body.innerHTML = "";
+
+            consultationsData.forEach(item => {
+                let statusClass = "bg-slate-100 text-slate-700";
+                if (item.status === 'تم الاعتماد') statusClass = "bg-emerald-100 text-emerald-800";
+                if (item.status === 'تحت المعالجة') statusClass = "bg-amber-100 text-amber-800";
+
+                body.innerHTML += `
+                    <tr class="border-b border-slate-50 hover:bg-slate-50/50 transition-colors">
+                        <td class="p-3 font-semibold text-xs">${item.id}</td>
+                        <td class="p-3 font-bold text-slate-800">${item.title}</td>
+                        <td class="p-3 text-xs">${item.specialty}</td>
+                        <td class="p-3 text-xs text-slate-500">${item.expert || "تحت التقييم والترشيح"}</td>
+                        <td class="p-3 text-xs text-slate-400">${item.date}</td>
+                        <td class="p-3"><span class="px-2.5 py-1 rounded text-[10px] font-bold ${statusClass}">${item.status}</span></td>
+                    </tr>
+                `;
+            });
+        }
+
+        // تحديث الفعاليات بالرئيسية و بصفحة الفعاليات /events
+        function renderEvents() {
+            const homeContainer = document.getElementById('home-events-container');
+            const pageContainer = document.getElementById('events-page-grid');
+
+            if (homeContainer) {
+                homeContainer.innerHTML = "";
+                // نأخذ 3 فعاليات فقط للرئيسية
+                eventsData.slice(0, 3).forEach(ev => {
+                    homeContainer.innerHTML += `
+                        <div class="bg-white rounded-xl border border-slate-100 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                            <div class="bg-qatar-navy/5 text-qatar-navy px-4 py-3 text-xs font-semibold flex justify-between">
+                                <span><i class="fa-solid fa-location-dot text-qatar-gold ml-1"></i> ${ev.loc}</span>
+                                <span class="text-qatar-maroon">${ev.date}</span>
+                            </div>
+                            <div class="p-5">
+                                <h4 class="font-bold text-slate-800 mb-2 leading-snug">${ev.title}</h4>
+                                <p class="text-xs text-slate-500 line-clamp-3">${ev.desc}</p>
+                                <button onclick="openAlertModal('تم تسجيل طلب حضورك المبدئي للفعالية بنجاح، سيتم إرسال تذكرة الحضور على بريدك الإلكتروني قبل الفعالية بـ 48 ساعة.')" class="mt-4 w-full bg-qatar-maroon hover:bg-qatar-maroonHover text-white py-2 rounded text-xs font-bold transition-all">احجز مقعدك الآن</button>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            if (pageContainer) {
+                pageContainer.innerHTML = "";
+                eventsData.forEach(ev => {
+                    pageContainer.innerHTML += `
+                        <div class="bg-white rounded-xl border border-slate-100 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                            <div class="bg-qatar-navy/5 text-qatar-navy px-4 py-3 text-xs font-semibold flex justify-between">
+                                <span><i class="fa-solid fa-location-dot text-qatar-gold ml-1"></i> ${ev.loc}</span>
+                                <span class="text-qatar-maroon">${ev.date}</span>
+                            </div>
+                            <div class="p-6">
+                                <h4 class="font-bold text-slate-800 text-sm mb-3 leading-snug">${ev.title}</h4>
+                                <p class="text-xs text-slate-500 leading-relaxed mb-6">${ev.desc}</p>
+                                <button onclick="openAlertModal('تم حجز تذكرة الحضور، يرجى إبراز الباركود عند بوابة الدخول.')" class="w-full bg-qatar-navy hover:bg-qatar-navyLight text-white py-2.5 rounded text-xs font-bold transition-all">تأكيد التسجيل الفوري</button>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+        }
+
+        // فتح نموذج طلب الاستشارة
+        function openRequestConsultationModal() {
+            document.getElementById('request-consultation-modal').style.display = 'flex';
+        }
+
+        // فتح نموذج طلب الاستشارة مع ترشيح خبير بعينه مباشرة
+        function openRequestConsultationModalWithExpert(expertName) {
+            openRequestConsultationModal();
+            document.getElementById('consultation-title').value = `استشارة فنية فنية موجهة للمهندس/ ${expertName}`;
+        }
+
+        // إغلاق نموذج طلب الاستشارة
+        function closeRequestConsultationModal() {
+            document.getElementById('request-consultation-modal').style.display = 'none';
+        }
+
+        // تقديم نموذج طلب استشارة وإضافتها ديناميكياً للجدول للواقعية
+        function handleConsultationFormSubmit(event) {
+            event.preventDefault();
+            const org = document.getElementById('consultation-org').value;
+            const title = document.getElementById('consultation-title').value;
+            const spec = document.getElementById('consultation-specialty').value;
+
+            // توليد رقم طلب عشوائي
+            const randId = "QSE-" + Math.floor(1000 + Math.random() * 9000);
+            
+            // إضافة البيانات لقائمة الاستشارات
+            consultationsData.unshift({
+                id: randId,
+                title: title,
+                org: org,
+                specialty: spec,
+                date: "اليوم (تحديث)",
+                status: "تحت المعالجة",
+                expert: "جارٍ مطابقة الخبير ذكاءً"
+            });
+
+            // تحديث شاشات العرض والإحصائيات
+            renderConsultations();
+            document.getElementById('stat-consultations').innerText = consultationsData.length + 132; // كسر رقم الإحصائيات الفعلي
+            
+            // إغلاق المودال وتنظيف الحقول
+            closeRequestConsultationModal();
+            event.target.reset();
+
+            // إشعار نجاح
+            showToast("تم إرسال الاستشارة ومطابقة الخبير الأمثل عبر الذكاء الاصطناعي بنجاح!");
+            navigateTo('consultations');
+        }
+
+        // التعامل مع محاكاة تسجيل الدخول
+        function handleLogin(event) {
+            event.preventDefault();
+            showToast("مرحباً بك! تم تسجيل الدخول بنجاح.");
+            navigateTo('dashboard');
+        }
+
+        // وظائف منبهات التوست والرسائل العائمة
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-text').innerText = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 4000);
+        }
+
+        function openAlertModal(msg) {
+            document.getElementById('alert-message').innerText = msg;
+            document.getElementById('alert-modal').style.display = 'flex';
+        }
+
+        function closeAlertModal() {
+            document.getElementById('alert-modal').style.display = 'none';
+        }
+
+        // البداية الأولية للبرنامج وتوليد البيانات الافتراضية
+        window.addEventListener('DOMContentLoaded', () => {
+            renderFeaturedExperts();
+            renderConsultations();
+            renderEvents();
+            navigateTo('home');
+        });
+    </script>
+</body>
+</html>
